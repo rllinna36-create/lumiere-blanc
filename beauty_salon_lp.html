@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #b8965a;
+    --gold-light: #d4b483;
+    --dark: #1a1612;
+    --cream: #f9f5ef;
+    --warm-gray: #8a8278;
+    --section-pad: 5rem 2rem;
+  }
+  body { font-family: 'Noto Serif JP', serif; background: var(--cream); color: var(--dark); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(249,245,239,0.95);
+    border-bottom: 1px solid rgba(184,150,90,0.2);
+    backdrop-filter: blur(8px);
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; letter-spacing: 0.15em; color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--dark); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem;
+    background: linear-gradient(160deg, #f9f5ef 0%, #f0e8d8 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(184,150,90,0.04) 60px, rgba(184,150,90,0.04) 61px);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-sub { font-size: 0.7rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 300; line-height: 1.1; margin-bottom: 1rem; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-jp { font-size: 0.85rem; letter-spacing: 0.2em; color: var(--warm-gray); margin-bottom: 2.5rem; }
+  .hero-divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 2.5rem; }
+  .hero-desc { font-size: 0.9rem; line-height: 2; color: var(--warm-gray); max-width: 400px; margin: 0 auto 3rem; }
+  .btn-primary {
+    display: inline-block; padding: 1rem 2.5rem;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-decoration: none; transition: all 0.3s;
+    cursor: pointer; background: transparent;
+  }
+  .btn-primary:hover { background: var(--gold); color: white; }
+
+  /* SECTION COMMON */
+  section { padding: var(--section-pad); }
+  .section-label { font-size: 0.65rem; letter-spacing: 0.4em; color: var(--gold); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 300; margin-bottom: 1rem; }
+  .section-divider { width: 40px; height: 1px; background: var(--gold); margin-bottom: 2rem; }
+  .section-desc { font-size: 0.9rem; line-height: 2; color: var(--warm-gray); max-width: 520px; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  .about { background: white; }
+  .about-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual {
+    aspect-ratio: 3/4; background: linear-gradient(135deg, #e8dece, #d4c4a8);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::after {
+    content: '✦'; font-size: 4rem; color: rgba(184,150,90,0.3);
+    position: absolute; bottom: 1rem; right: 1.5rem;
+  }
+  .about-visual-text { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); letter-spacing: 0.3em; font-style: italic; }
+  .mission-box {
+    border-left: 2px solid var(--gold); padding-left: 1.5rem; margin-top: 2rem;
+    font-size: 0.85rem; line-height: 2; color: var(--warm-gray);
+  }
+  .info-grid { display: grid; gap: 0.8rem; margin-top: 2rem; }
+  .info-row { display: flex; font-size: 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(184,150,90,0.15); }
+  .info-label { width: 80px; color: var(--gold); flex-shrink: 0; }
+  .info-value { color: var(--dark); }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-inner { max-width: 960px; margin: 0 auto; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    background: white; padding: 2rem 1.5rem;
+    border: 1px solid rgba(184,150,90,0.15);
+    position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(184,150,90,0.12); }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .service-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; margin-bottom: 0.5rem; }
+  .service-jp { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--gold); margin-bottom: 1rem; }
+  .service-desc { font-size: 0.8rem; line-height: 1.9; color: var(--warm-gray); }
+  .service-price { margin-top: 1.5rem; font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #1a1612; }
+  .testimonials .section-label { color: var(--gold-light); }
+  .testimonials .section-title { color: white; }
+  .testimonials .section-divider { background: var(--gold); }
+  .test-inner { max-width: 960px; margin: 0 auto; }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .test-card { background: rgba(255,255,255,0.05); padding: 2rem; border: 1px solid rgba(184,150,90,0.2); }
+  .test-quote { font-size: 2rem; color: var(--gold); margin-bottom: 1rem; font-family: 'Cormorant Garamond', serif; }
+  .test-text { font-size: 0.85rem; line-height: 2; color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
+  .test-author { font-size: 0.75rem; color: var(--gold-light); letter-spacing: 0.1em; }
+  .test-stars { color: var(--gold); font-size: 0.7rem; margin-bottom: 0.5rem; }
+
+  /* MAP */
+  .access { background: white; }
+  .access-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .map-placeholder {
+    aspect-ratio: 4/3; background: linear-gradient(135deg, #e8e4dc, #d8d2c8);
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    gap: 0.8rem; font-size: 0.85rem; color: var(--warm-gray); border: 1px solid rgba(184,150,90,0.2);
+  }
+  .map-pin { font-size: 2.5rem; }
+  .access-info { display: grid; gap: 1.2rem; }
+  .access-item { }
+  .access-item-label { font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 0.3rem; }
+  .access-item-value { font-size: 0.9rem; line-height: 1.7; color: var(--dark); }
+
+  /* CONTACT */
+  .contact { background: var(--cream); }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--warm-gray); margin-bottom: 0.5rem; }
+  .form-control {
+    width: 100%; padding: 0.9rem 1rem;
+    border: 1px solid rgba(184,150,90,0.25); background: white;
+    font-size: 0.9rem; font-family: 'Noto Serif JP', serif;
+    color: var(--dark); transition: border-color 0.3s; outline: none;
+  }
+  .form-control:focus { border-color: var(--gold); }
+  textarea.form-control { height: 120px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    width: 100%; padding: 1.1rem; background: var(--gold); color: white;
+    border: none; font-size: 0.8rem; letter-spacing: 0.2em;
+    cursor: pointer; transition: background 0.3s; font-family: 'Noto Serif JP', serif;
+  }
+  .submit-btn:hover { background: #9a7a45; }
+  .form-note { font-size: 0.75rem; color: var(--warm-gray); text-align: center; margin-top: 1rem; line-height: 1.8; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2.5rem 2rem; font-size: 0.75rem; letter-spacing: 0.1em;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold); font-style: italic; margin-bottom: 1rem; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.15em; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-inner, .access-inner { grid-template-columns: 1fr; }
+    .services-grid, .test-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Lumière Blanc</div>
+  <ul class="nav-links">
+    <li><a href="#about">会社概要</a></li>
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#voice">お客様の声</a></li>
+    <li><a href="#access">アクセス</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="hero-sub">PREMIUM BEAUTY SALON</p>
+    <h1 class="hero-title">美しさは、<em>内側</em>から<br>輝きはじめる。</h1>
+    <p class="hero-jp">ルミエール・ブラン — 表参道</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">肌と心に寄り添う、完全プライベートサロン。<br>最上級のトリートメントで、本来の美しさを引き出します。</p>
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">ご予約・お問い合わせ</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <span class="about-visual-text">Lumière Blanc</span>
+    </div>
+    <div>
+      <p class="section-label">ABOUT US</p>
+      <h2 class="section-title">ブランドに<br>こめた想い</h2>
+      <div class="section-divider"></div>
+      <p style="font-size:0.9rem;line-height:2;color:var(--warm-gray);">
+        「Lumière Blanc（ルミエール・ブラン）」は、フランス語で「白い光」を意味します。
+        お客様一人ひとりの内側に宿る輝きを引き出すことを、私たちの使命としています。
+      </p>
+      <div class="mission-box">
+        「すべての人が、自分の美しさに誇りを持てる世界へ」
+      </div>
+      <div class="info-grid">
+        <div class="info-row">
+          <span class="info-label">会社名</span>
+          <span class="info-value">株式会社 Lumière Blanc</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">設立</span>
+          <span class="info-value">2018年4月</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">代表者</span>
+          <span class="info-value">山田 麻衣（Yuki Yamada）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">所在地</span>
+          <span class="info-value">東京都渋谷区神宮前5-12-8 表参道ビル3F</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">営業時間</span>
+          <span class="info-value">10:00〜20:00（火曜定休）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">スタッフ数</span>
+          <span class="info-value">12名（うち資格保有者8名）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <p class="section-label">OUR SERVICES</p>
+    <h2 class="section-title">サービス一覧</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">お客様の肌状態やご要望に合わせて、最適なメニューをご提案します。すべてのコースに無料カウンセリングが含まれます。</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✦</div>
+        <h3 class="service-name">Facial Treatment</h3>
+        <p class="service-jp">フェイシャルトリートメント</p>
+        <p class="service-desc">最高品質のオーガニック成分を使用した本格フェイシャル。毛穴ケアから美白まで、肌悩みに応じたカスタマイズ施術です。</p>
+        <p class="service-price">¥15,000〜 / 60分</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◇</div>
+        <h3 class="service-name">Body Esthe</h3>
+        <p class="service-jp">ボディエステ</p>
+        <p class="service-desc">リンパドレナージュと深部リラクゼーションを組み合わせた全身ケア。むくみ・疲れ・ストレスを根本からアプローチ。</p>
+        <p class="service-price">¥22,000〜 / 90分</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">○</div>
+        <h3 class="service-name">Hair Removal</h3>
+        <p class="service-jp">美容脱毛</p>
+        <p class="service-desc">最新機器による痛みの少ない光脱毛。全身・部分プランから選べ、肌質に合わせた照射設定で安全に対応します。</p>
+        <p class="service-price">¥8,000〜 / 部位別</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">△</div>
+        <h3 class="service-name">Nail Art</h3>
+        <p class="service-jp">ネイルアート</p>
+        <p class="service-desc">トレンドを押さえた繊細なネイルデザイン。ジェルネイル・ケア・スカルプまで、爪の健康も重視した施術を提供します。</p>
+        <p class="service-price">¥6,000〜 / ハンド</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◎</div>
+        <h3 class="service-name">Bridal Plan</h3>
+        <p class="service-jp">ブライダルプラン</p>
+        <p class="service-desc">挙式の日から逆算した特別プログラム。フェイシャル・ボディ・ネイルを組み合わせた総合的なブライダルケアコース。</p>
+        <p class="service-price">¥80,000〜 / 3ヶ月</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">□</div>
+        <h3 class="service-name">VIP Membership</h3>
+        <p class="service-jp">VIP会員制度</p>
+        <p class="service-desc">月額制で全メニュー優先予約・10%オフ。専属ビューティーコンサルタントがつき、年間の美容プランを共に設計します。</p>
+        <p class="service-price">¥30,000 / 月</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="voice">
+  <div class="test-inner">
+    <p class="section-label">VOICE</p>
+    <h2 class="section-title" style="color:white;">お客様の声</h2>
+    <div class="section-divider"></div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <p class="test-stars">★★★★★</p>
+        <p class="test-text">初めての来店からスタッフの方がとても丁寧に対応してくださり、肌の悩みを親身に聞いていただきました。施術後は肌のトーンが明らかに明るくなり、毎月通っています。</p>
+        <p class="test-author">A.M. 様・34歳・会社員</p>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <p class="test-stars">★★★★★</p>
+        <p class="test-text">ブライダルプランをお願いしました。3ヶ月間、丁寧にケアしていただき、当日は「肌が違う」と何人にも言ってもらえました。本当に任せてよかったと思っています。</p>
+        <p class="test-author">K.T. 様・28歳・ブライダル利用</p>
+      </div>
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <p class="test-stars">★★★★☆</p>
+        <p class="test-text">VIP会員になって1年。自分の肌の変化を専属の方と一緒に確認しながら続けられるのが嬉しい。プライベートな空間で、仕事の疲れを癒やす贅沢な時間になっています。</p>
+        <p class="test-author">Y.H. 様・41歳・VIP会員</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access" id="access">
+  <div class="access-inner">
+    <div>
+      <p class="section-label">ACCESS</p>
+      <h2 class="section-title">アクセス</h2>
+      <div class="section-divider"></div>
+      <div class="access-info">
+        <div class="access-item">
+          <p class="access-item-label">住所</p>
+          <p class="access-item-value">〒150-0001<br>東京都渋谷区神宮前5-12-8<br>表参道ビル3F</p>
+        </div>
+        <div class="access-item">
+          <p class="access-item-label">最寄り駅</p>
+          <p class="access-item-value">東京メトロ 表参道駅 A3出口より徒歩3分<br>東京メトロ 明治神宮前駅より徒歩5分</p>
+        </div>
+        <div class="access-item">
+          <p class="access-item-label">営業時間</p>
+          <p class="access-item-value">月・水〜日 10:00〜20:00<br>火曜定休（祝日は営業）</p>
+        </div>
+        <div class="access-item">
+          <p class="access-item-label">電話番号</p>
+          <p class="access-item-value">03-1234-5678</p>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <p>表参道駅 A3出口より徒歩3分</p>
+      <p style="font-size:0.75rem;margin-top:0.3rem;">東京都渋谷区神宮前5-12-8</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">CONTACT</p>
+    <h2 class="section-title">お問い合わせ</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc" style="margin-bottom:2rem;">ご予約・ご質問はお気軽にどうぞ。通常1〜2営業日以内にご返信いたします。</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">お名前 *</label>
+        <input type="text" class="form-control" placeholder="山田 花子">
+      </div>
+      <div class="form-group">
+        <label class="form-label">フリガナ *</label>
+        <input type="text" class="form-control" placeholder="ヤマダ ハナコ">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">メールアドレス *</label>
+        <input type="email" class="form-control" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">電話番号</label>
+        <input type="tel" class="form-control" placeholder="090-0000-0000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ご希望のサービス</label>
+      <select class="form-control">
+        <option value="">選択してください</option>
+        <option>フェイシャルトリートメント</option>
+        <option>ボディエステ</option>
+        <option>美容脱毛</option>
+        <option>ネイルアート</option>
+        <option>ブライダルプラン</option>
+        <option>VIP会員制度</option>
+        <option>その他・カウンセリング希望</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">お問い合わせ内容 *</label>
+      <textarea class="form-control" placeholder="ご質問・ご要望をご記入ください"></textarea>
+    </div>
+    <button class="submit-btn" onclick="alert('送信が完了しました。\n担当者より折り返しご連絡いたします。')">送信する</button>
+    <p class="form-note">個人情報は、ご予約・ご連絡の目的のみに使用し、第三者に提供することはありません。<br>プライバシーポリシーをご確認の上、ご送信ください。</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lumière Blanc</div>
+  <div class="footer-links">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">採用情報</a>
+  </div>
+  <p>© 2025 Lumière Blanc Co., Ltd. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
